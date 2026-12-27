@@ -1,14 +1,16 @@
-TARGET = main
-SRC = *.c
+CC = cc
+LDLIBS = -lSDL2
 
-CC = gcc
-CFLAGS = -Wall -std=c99 -I. -L.
-LIBS = -lraylib -lm
+SRC = $(wildcard src/*.c)
+TARGET = gb
+CFLAGS = -O2
 
 all: $(TARGET)
 
 $(TARGET): $(SRC)
-	$(CC) $(SRC) $(CFLAGS) -o $(TARGET) $(LIBS)
+	$(CC) $(CFLAGS) $(SRC) -o $@ $(LDLIBS)
 
 clean:
 	rm -f $(TARGET)
+
+.PHONY: all clean
